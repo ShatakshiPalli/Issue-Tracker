@@ -1,0 +1,89 @@
+<div class="issue-list">
+  <div class="header">
+    <h2>Issues</h2>
+    <button class="btn btn-primary" (click)="createIssue()">Create Issue</button>
+  </div>
+
+  <div class="filters">
+    <div>
+      <input type="text" 
+             placeholder="Search by title..." 
+             [(ngModel)]="searchTerm" 
+             (keyup.enter)="onSearch()">
+    </div>
+    
+    <div>
+      <select [(ngModel)]="statusFilter" (change)="onFilterChange()">
+        <option value="">All Status</option>
+        <option *ngFor="let status of statusOptions" [value]="status">{{status}}</option>
+      </select>
+    </div>
+    
+    <div>
+      <select [(ngModel)]="priorityFilter" (change)="onFilterChange()">
+        <option value="">All Priority</option>
+        <option *ngFor="let priority of priorityOptions" [value]="priority">{{priority}}</option>
+      </select>
+    </div>
+    
+    <div>
+      <input type="text" 
+             placeholder="Filter by assignee..." 
+             [(ngModel)]="assigneeFilter" 
+             (keyup.enter)="onFilterChange()">
+    </div>
+    
+    <button class="btn btn-secondary" (click)="onSearch()">Search</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th (click)="onSort('id')">ID 
+          <span *ngIf="sortBy === 'id'">{{sortOrder === 'asc' ? '↑' : '↓'}}</span>
+        </th>
+        <th (click)="onSort('title')">Title
+          <span *ngIf="sortBy === 'title'">{{sortOrder === 'asc' ? '↑' : '↓'}}</span>
+        </th>
+        <th (click)="onSort('status')">Status
+          <span *ngIf="sortBy === 'status'">{{sortOrder === 'asc' ? '↑' : '↓'}}</span>
+        </th>
+        <th (click)="onSort('priority')">Priority
+          <span *ngIf="sortBy === 'priority'">{{sortOrder === 'asc' ? '↑' : '↓'}}</span>
+        </th>
+        <th (click)="onSort('assignee')">Assignee
+          <span *ngIf="sortBy === 'assignee'">{{sortOrder === 'asc' ? '↑' : '↓'}}</span>
+        </th>
+        <th (click)="onSort('updated_at')">Updated At
+          <span *ngIf="sortBy === 'updated_at'">{{sortOrder === 'asc' ? '↑' : '↓'}}</span>
+        </th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let issue of issues" (click)="viewIssue(issue)">
+        <td>{{issue.id}}</td>
+        <td>{{issue.title}}</td>
+        <td><span [class]="getStatusClass(issue.status)">{{issue.status}}</span></td>
+        <td><span [class]="getPriorityClass(issue.priority)">{{issue.priority}}</span></td>
+        <td>{{issue.assignee}}</td>
+        <td>{{issue.updatedAt | date:'short'}}</td>
+        <td>
+          <button class="btn btn-secondary" (click)="editIssue($event, issue)">Edit</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button class="btn btn-secondary" 
+            [disabled]="currentPage <= 1" 
+            (click)="onPageChange(currentPage - 1)">Previous</button>
+    
+    <span>Page {{currentPage}} of {{totalPages}} ({{totalItems}} total items)</span>
+    
+    <button class="btn btn-secondary" 
+            [disabled]="currentPage >= totalPages" 
+            (click)="onPageChange(currentPage + 1)">Next</button>
+  </div>
+</div>

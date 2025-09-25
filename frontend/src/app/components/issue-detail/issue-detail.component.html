@@ -1,0 +1,52 @@
+<div class="issue-detail">
+  <div class="header">
+    <button class="btn btn-secondary" (click)="goBack()">← Back to Issues</button>
+    <button class="btn btn-primary" 
+            *ngIf="issue" 
+            (click)="editIssue()">
+      Edit Issue
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading...</div>
+
+  <div *ngIf="!loading && !issue" class="error">
+    Issue not found.
+  </div>
+
+  <div *ngIf="!loading && issue" class="issue-content">
+    <h2>Issue #{{issue.id}}: {{issue.title}}</h2>
+    
+    <div class="issue-meta">
+      <div class="meta-item">
+        <strong>Status:</strong>
+        <span [class]="getStatusClass(issue.status)">{{issue.status}}</span>
+      </div>
+      
+      <div class="meta-item">
+        <strong>Priority:</strong>
+        <span [class]="getPriorityClass(issue.priority)">{{issue.priority}}</span>
+      </div>
+      
+      <div class="meta-item" *ngIf="issue.assignee">
+        <strong>Assignee:</strong>
+        <span>{{issue.assignee}}</span>
+      </div>
+      
+      <div class="meta-item" *ngIf="issue.createdAt">
+        <strong>Created:</strong>
+        <span>{{issue.createdAt | date:'medium'}}</span>
+      </div>
+      
+      <div class="meta-item" *ngIf="issue.updatedAt">
+        <strong>Updated:</strong>
+        <span>{{issue.updatedAt | date:'medium'}}</span>
+      </div>
+    </div>
+
+    <div class="description" *ngIf="issue.description">
+      <h3>Description</h3>
+      <p>{{issue.description}}</p>
+    </div>
+  </div>
+</div>

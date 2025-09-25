@@ -1,0 +1,63 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filters input,
+.filters select {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  min-width: 150px;
+}
+
+th {
+  cursor: pointer;
+  user-select: none;
+}
+
+th:hover {
+  background-color: #e9ecef;
+}
+
+.issue-list {
+    margin: 20px;
+}
+
+.issue-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.issue-list th, .issue-list td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.issue-list th {
+    background-color: #f2f2f2;
+    text-align: left;
+}
+
+.issue-list tr:hover {
+    background-color: #f1f1f1;
+}
+
+.issue-list .action-buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.issue-list .action-buttons button {
+    margin: 5px;
+}

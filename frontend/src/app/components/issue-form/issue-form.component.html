@@ -1,0 +1,56 @@
+<form [formGroup]="issueForm" (ngSubmit)="onSubmit()">
+  <div class="form-group">
+    <label for="title">Title *</label>
+    <input type="text" 
+             id="title" 
+             formControlName="title" 
+             placeholder="Enter issue title"
+             [class.error]="issueForm.get('title')?.invalid && issueForm.get('title')?.touched">
+    <div *ngIf="issueForm.get('title')?.invalid && issueForm.get('title')?.touched" class="error-message">
+      Title is required and must be at least 3 characters long.
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description</label>
+    <textarea id="description" 
+              formControlName="description" 
+              placeholder="Enter issue description"
+              rows="4"></textarea>
+  </div>
+
+  <div class="form-group">
+    <label for="status">Status *</label>
+    <select id="status" formControlName="status">
+      <option *ngFor="let status of statusOptions" [value]="status">{{status}}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="priority">Priority *</label>
+    <select id="priority" formControlName="priority">
+      <option *ngFor="let priority of priorityOptions" [value]="priority">{{priority}}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="assignee">Assignee</label>
+    <input type="text" 
+             id="assignee" 
+             formControlName="assignee" 
+             placeholder="Enter assignee name">
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" 
+              class="btn btn-primary" 
+              [disabled]="issueForm.invalid || loading">
+      {{ loading ? 'Saving...' : (isEditMode ? 'Update Issue' : 'Create Issue') }}
+    </button>
+    <button type="button" 
+              class="btn btn-secondary" 
+              (click)="goBack()">
+      Cancel
+    </button>
+  </div>
+</form>
